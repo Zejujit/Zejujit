@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZEJUJIT - Currículum Vitae Profesional</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(22, 27, 34, 0.8);
+            --accent-color: #00e5ff;
+            --text-main: #f0f6fc;
+            --text-muted: #8b949e;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+        .hidden { display: none !important; }
+        .auth-screen { text-align: center; width: 100%; max-width: 400px; margin: 20px auto; }
+        .auth-card { background: var(--card-bg); backdrop-filter: blur(10px); padding: 40px; border-radius: 16px; border: 1px solid var(--border-color); box-shadow: 0 15px 35px rgba(0,0,0,0.5); width: 100%; }
+        .auth-card h2 { color: var(--accent-color); margin-bottom: 10px; font-size: 1.8rem; }
+        .pass-input { padding: 14px; font-size: 1.2rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(0,0,0,0.4); color: white; text-align: center; width: 100%; margin-top: 15px; outline: none; }
+        .btn-action { background-color: var(--accent-color); color: #0b0f19; border: none; padding: 12px; font-size: 1rem; font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 15px; }
+        .main-container { width: 100%; max-width: 1000px; display: flex; flex-direction: column; gap: 30px; margin-top: 20px; }
+        .cv-section { background: var(--card-bg); border-radius: 16px; border: 1px solid var(--border-color); padding: 30px; width: 100%; }
+        .cv-header { border-bottom: 2px solid var(--accent-color); padding-bottom: 15px; margin-bottom: 25px; }
+        .cv-header h2 { color: var(--accent-color); font-size: 2rem; }
+        .cv-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
+        @media (max-width: 768px) { .cv-grid { grid-template-columns: 1fr; } }
+        .job-card { background: rgba(255,255,255,0.02); border-left: 3px solid var(--accent-color); padding: 15px; margin-bottom: 20px; border-radius: 0 8px 8px 0; }
+        .job-title { font-weight: bold; color: var(--text-main); font-size: 1.1rem; }
+        .job-company { color: var(--accent-color); font-size: 0.95rem; margin: 3px 0; }
+        .job-period { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 8px; }
+        .job-functions { font-size: 0.9rem; color: #d1d5db; padding-left: 15px; }
+        .side-block { background: rgba(0,229,255,0.05); padding: 20px; border-radius: 12px; border: 1px solid rgba(0,229,255,0.1); height: fit-content; }
+        .side-block h3 { color: var(--accent-color); margin-bottom: 12px; font-size: 1.2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; }
+        .side-block p { font-size: 0.95rem; margin-bottom: 10px; color: var(--text-main); }
+        .side-block span { color: var(--text-muted); display: block; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+    <div id="login-cv" class="auth-screen">
+        <div class="auth-card">
+            <h2>ZEJUJIT Access</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Ingrese contraseña para ver el Currículum Vitae</p>
+            <input type="password" id="pass-cv" class="pass-input" placeholder="Contraseña">
+            <button class="btn-action" onclick="checkPassword()">Ver Currículum</button>
+        </div>
+    </div>
+
+    <div id="portal-container" class="main-container hidden">
+        <div class="cv-section">
+            <div class="cv-header">
+                <h2>Currículum Vitae</h2>
+                <p style="color: var(--text-muted);">Especialista en Cancelería, Estructuras de Aluminio y Cristalería Arquitectónica</p>
+            </div>
+            <div class="cv-grid">
+                <div id="lista-experiencias">
+                    <h3 style="color: var(--accent-color); margin-bottom: 15px; font-size: 1.3rem;">Experiencia Laboral</h3>
+                </div>
+                <div>
+                    <div class="side-block">
+                        <h3>Datos Personales</h3>
+                        <p><span>Industria:</span> Ingeniería Industrial</p>
+                        <p><span>Nivel de estudios:</span> Licenciatura incompleta o en curso</p>
+                        <p><span>Disponibilidad para viajar:</span> Sí (Obra foránea)</p>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-action" onclick="location.reload()" style="margin-top: 25px; background: #ff5555; color: white;">Salir / Bloquear 🔒</button>
+        </div>
+    </div>
+
+    <script>
+        // Datos comprimidos para que TrebEdit no corte el archivo
+        const dataRaw = "[{\"t\":\"1. Encargado de taller\",\"c\":\"Roldán - Tulancingo, Hgo.\",\"p\":\"Dic 2025 - Pres.\",\"f\":[\"Dirección y control de taller de cancelería.\",\"Supervisión de vitrales y sistemas de aluminio.\"]},{\"t\":\"2. Oficial (Aluminio nacional 3\\\")\",\"c\":\"Vidriería Bravo (SEDENA) - Acapulco\",\"p\":\"Abr 2024 - Dic 2025\",\"f\":[\"Trabajo en equipo y liderazgo operativo.\",\"Fabricación de cancelería en equipo y corte de vidrio.\",\"Instalación de cancelería arquitectónica.\"]},{\"t\":\"3. Oficial (Aluminio serie 70, Básico)\",\"c\":\"Vidriería Bravo (SEDENA) - Tren Maya\",\"p\":\"Ene 2022 - Nov 2023\",\"f\":[\"Fabricación de cancelería de aluminio y vidrio.\",\"Colocación de fachadas básicas con vidrio dúo.\",\"Instalación de cancelería especializada (selucia).\"]},{\"t\":\"4. Oficial (Serie 80)\",\"c\":\"Vidriería Bravo (SEDENA) - Monterrey\",\"p\":\"2022 - 2023\",\"f\":[\"Acarreo y logística de material.\",\"Armado de cancelería e instalación de domos.\",\"Instalación de película de seguridad.\"]},{\"t\":\"5. Oficial (Alum 50, 70, 35, 80)\",\"c\":\"Grupo León (Zona Hotelera) - Cabo San Lucas\",\"p\":\"2022 - 2023\",\"f\":[\"Responsable de trabajos en Hotel Luna Park.\",\"Fabricación de cancelería y corte de vidrio.\",\"Instalación de vidrio templado y fachadas.\"]},{\"t\":\"6. Oficial (Serie 70, 50 y 3\\\")\",\"c\":\"Vidriería Bravo (SEDENA) - San Pedro, Coah.\",\"p\":\"2021 - 2022\",\"f\":[\"Armado de cancelería en equipo y corte de vidrio.\",\"Instalación de vidrio templado y película de seguridad.\"]},{\"t\":\"7. Jefe de cuadrilla\",\"c\":\"Medina (Modulac) - Monterrey\",\"p\":\"2021 - 2021\",\"f\":[\"Acarreo de material y logística en obra.\",\"Armado de cancelería e instalación de módulos.\"]},{\"t\":\"8. Oficial (Aluminio Residencial)\",\"c\":\"Smart Glass - Monterrey\",\"p\":\"Jul 2020 - Dic 2021\",\"f\":[\"Mantenimiento hotelero e industrial.\",\"Fabricación e instalación de aluminio.\",\"Instalación de vidrio crudo y templado para fachadas.\"]},{\"t\":\"9. Oficial (Aluminio serie 70 residencial)\",\"c\":\"Calvalum - Riviera Nayarit\",\"p\":\"Ago 2019 - Abr 2020\",\"f\":[\"Encargado de Punch List (detalles de entrega).\",\"Armado e instalación de alucubond y cancelería.\",\"Comunicación con arquitectos e ingenieros.\"]},{\"t\":\"10. Oficial (Aluminio nacional)\",\"c\":\"Vidriería Bravo (SEDENA) - San Luis R.C.\",\"p\":\"Sep 2018 - May 2019\",\"f\":[\"Fabricación, mantenimiento e instalación de vidrio templado.\"]},{\"t\":\"11. Medio oficial (Serie 10,000 y servilletero)\",\"c\":\"Calvalum (Hard Rock y Nobu) - Cabo San Lucas\",\"p\":\"Nov 2017 - Jul 2018\",\"f\":[\"Armado de cancelería e instalación de vidrio templado.\",\"Instalación de barandales (70%) en desarrollos.\",\"Fachadas de vidrio y aluminio.\"]},{\"t\":\"12. Oficial (Serie 70, 35, 10,000)\",\"c\":\"Grupo Navarrete - Cabo San Lucas\",\"p\":\"2017 - 2018\",\"f\":[\"Responsable de galería Grupo Navarrete.\",\"Corte, armado e instalación general de cancelería.\"]},{\"t\":\"13. Medio oficial (Aluminio nacional)\",\"c\":\"Vidriería Bravo (SEDENA) - Mazatlán\",\"p\":\"Abr 2017 - Oct 2017\",\"f\":[\"Fabricación de cancelería, corte de vidrio e instalación.\"]},{\"t\":\"14. Medio oficial (Aluminio nacional)\",\"c\":\"Vidriería Bravo (SEDENA) - Durango\",\"p\":\"2017 - 2017\",\"f\":[\"Acarreo de materiales, armado de aluminio y corte.\"]},{\"t\":\"15. Medio oficial (Alum serie 70)\",\"c\":\"Vidriería Bravo (SEDENA) - Piedras Negras\",\"p\":\"Mar 2016 - Ene 2017\",\"f\":[\"Armado de cancelería, corte de vidrio e instalación de película.\"]},{\"t\":\"16. Medio oficial aluminero (Alum residencial)\",\"c\":\"Vidriería Bravo (SEDENA) - Morelos\",\"p\":\"Ene 2016 - Mar 2016\",\"f\":[\"Fabricación de aluminio, acarreo e instalación.\"]}]";
+
+        function checkPassword() {
+            if (document.getElementById('pass-cv').value === '1234') {
+                document.getElementById('login-cv').classList.add('hidden');
+                document.getElementById('portal-container').classList.remove('hidden');
+                dibujarPuestos();
+            } else { alert('Contraseña incorrecta'); }
+        }
+
+        function dibujarPuestos() {
+            const contenedor = document.getElementById('lista-experiencias');
+            if (contenedor.children.length > 1) return;
+            const puestos = JSON.parse(dataRaw);
+            puestos.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'job-card';
+                let listaFunciones = '';
+                p.f.forEach(func => { listaFunciones += `<li>${func}</li>`; });
+                card.innerHTML = `<div class="job-title">${p.t}</div><div class="job-company">Ubicación: ${p.c}</div><div class="job-period">Periodo: ${p.p}</div><ul class="job-functions">${listaFunciones}</ul>`;
+                contenedor.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
